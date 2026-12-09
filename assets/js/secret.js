@@ -17,7 +17,7 @@ const SECTIONS = [
 ];
 
 const POEM = [
-  ['Je n’ai pas les mots des grands poètes,', 'juste les miens, simples et vrais.', 'Mais quand tu ris, le monde s’arrête,', 'et je voudrais qu’il reste à jamais.'],
+  ['Je n’ai pas les mots des grands poètes,', 'j’ai que les miens, même s’ils sont pas parfaits.', 'Mais quand tu ris, le monde s’arrête,', 'et je voudrais qu’il reste à jamais.'],
   ['Si un jour ton cœur devient lourd,', 'si tu doutes de la lumière,', 'reviens ici, reviens toujours,', 'lire ces versets comme une prière.'],
   ['Après la peine vient la douceur,', 'c’est Allah qui nous l’a promis.', 'Et moi je reste, à chaque heure,', 'à tes côtés, toute ma vie.'],
 ];
