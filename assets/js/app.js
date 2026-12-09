@@ -6,6 +6,9 @@ import { renderReader, openWord } from './reader.js';
 import { renderSearch, renderRoot, renderRoots, renderLemma, smartSearch } from './search.js';
 import { renderHome, renderLive, renderApi } from './pages.js';
 import { initShare, updateShare } from './share.js';
+import { renderSecret, SECRET_WORD } from './secret.js';
+
+const isSecret = (q) => String(q || '').toLowerCase().replace(/\s+/g, '') === SECRET_WORD;
 
 const app = $('#app');
 
@@ -18,6 +21,7 @@ const routes = [
   [/^\/lemme\/(.+)$/, (m) => renderLemma(app, decodeURIComponent(m[1])), 'recherche'],
   [/^\/direct$/, () => renderLive(app), 'direct'],
   [/^\/api$/, () => renderApi(app), 'api'],
+  [/^\/pour-toi$/, () => renderSecret(app), 'secret'],
 ];
 
 let lastPath = null;
@@ -25,6 +29,7 @@ async function route() {
   const raw = location.hash.slice(1) || '/';
   const [path, query = ''] = raw.split('?');
   const params = new URLSearchParams(query);
+  if (path === '/recherche' && isSecret(params.get('q'))) { location.replace('#/pour-toi'); return; }
   closeSheet();
   for (const [re, fn, nav] of routes) {
     const m = path.match(re);
@@ -43,7 +48,7 @@ async function route() {
   location.replace('#/');
 }
 
-const titleFor = (nav) => ({ lire: 'Lire', recherche: 'Rechercher', racines: 'Racines', direct: 'En direct', api: 'Sources et API' }[nav] || 'Le Coran') + ' — وسيمة Wassima';
+const titleFor = (nav) => ({ lire: 'Lire', recherche: 'Rechercher', racines: 'Racines', direct: 'En direct', api: 'Sources et API', secret: 'Pour toi' }[nav] || 'Le Coran') + ' — وسيمة Wassima';
 
 window.addEventListener('hashchange', route);
 window.addEventListener('hashchange', updateShare);
@@ -65,6 +70,7 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('smart-search', async (e) => {
   const q = String(e.detail || '').trim();
   if (!q) return;
+  if (isSecret(q)) { location.hash = '#/pour-toi'; return; }
   // Surah name typed in Latin script?
   try {
     const n = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/^(al|an|ar|as|at|ad|az|ash|adh)[-\s]/, '').replace(/[-'’\s]/g, '');
