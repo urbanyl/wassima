@@ -5,6 +5,7 @@ import { initPlayer } from './player.js';
 import { renderReader, openWord } from './reader.js';
 import { renderSearch, renderRoot, renderRoots, renderLemma, smartSearch } from './search.js';
 import { renderHome, renderLive, renderApi } from './pages.js';
+import { initShare, updateShare } from './share.js';
 
 const app = $('#app');
 
@@ -45,6 +46,7 @@ async function route() {
 const titleFor = (nav) => ({ lire: 'Lire', recherche: 'Rechercher', racines: 'Racines', direct: 'En direct', api: 'Sources et API' }[nav] || 'Le Coran') + ' — وسيمة Wassima';
 
 window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', updateShare);
 
 // Global delegated handlers
 document.addEventListener('click', (e) => {
@@ -89,4 +91,5 @@ $('#theme').onclick = () => {
 
 applySettings();
 initPlayer();
+initShare();
 route();

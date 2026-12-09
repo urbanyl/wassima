@@ -323,8 +323,26 @@ input[type='checkbox'] { accent-color: var(--blue); width: 16px; height: 16px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .error { border-left: 3px solid var(--red); padding: 12px 16px; background: var(--bg-2); font-size: 14px; margin: 24px 0; word-break: break-word; }
 #toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; font-size: 14px; border-radius: var(--radius); z-index: 70; }
-.footer { border-top: 1px solid var(--line-2); background: var(--bg-2); padding: 24px 0 32px; font-size: 12px; color: var(--text-2); }
+.footer { border-top: 1px solid var(--line-2); background: var(--bg-2); padding: 0 0 32px; font-size: 12px; color: var(--text-2); }
 .footer p { margin: 4px 0; }
+.footer-meta { border-top: 1px solid var(--line-2); padding-top: 20px; }
+.share { padding-top: 48px; padding-bottom: 40px; color: var(--text); }
+.share h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 24px; }
+.share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.share-card { display: flex; gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--line-2); padding: 20px; border-radius: var(--radius); }
+/* QR stays black on white in both themes so every phone can scan it. */
+.qr { width: 144px; height: 144px; flex: none; background: #fff; padding: 8px; border-radius: 2px; image-rendering: pixelated; }
+.share-info { min-width: 0; }
+.share h3 { font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+.share-url { font-size: 13px; color: var(--text-2); word-break: break-all; margin: 0 0 14px; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-actions .btn { height: 34px; padding: 0 14px; font-size: 14px; }
+@media (max-width: 760px) {
+  .share-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .share-card { flex-direction: column; align-items: flex-start; }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {

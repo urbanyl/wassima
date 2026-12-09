@@ -34,7 +34,34 @@
   <main id="app" tabindex="-1"></main>
 
   <footer class="footer">
-    <div class="wrap">
+    <section class="wrap share" aria-labelledby="share-title">
+      <h2 id="share-title">Partager</h2>
+      <div class="share-grid">
+        <div class="share-card" data-share="site">
+          <img class="qr" alt="QR code vers le site Wassima" width="160" height="160">
+          <div class="share-info">
+            <h3>Le site</h3>
+            <p class="share-url"></p>
+            <div class="share-actions">
+              <button class="btn" data-act="share">Partager</button>
+              <button class="btn" data-act="copy">Copier le lien</button>
+            </div>
+          </div>
+        </div>
+        <div class="share-card" data-share="page">
+          <img class="qr" alt="QR code vers cette page" width="160" height="160">
+          <div class="share-info">
+            <h3>Cette page</h3>
+            <p class="share-url"></p>
+            <div class="share-actions">
+              <button class="btn" data-act="share">Partager</button>
+              <button class="btn" data-act="copy">Copier le lien</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap footer-meta">
       <p>Texte Tanzil · Traductions fawazahmed0 · AlQuran.cloud · Quran.com · Quranic Arabic Corpus · mp3quran.net</p>
       <p><a href="#/api">Sources, état des API et licences</a></p>
     </div>
