@@ -27,7 +27,8 @@ export async function renderHome(el) {
   <section class="dedication" aria-label="Dédicace">
     <div class="wrap">
       <p class="dedication-ar" lang="ar" dir="rtl">وَقْفٌ لِوَسِيمَةَ مِنْ أَبِي جَنَّةَ</p>
-      <p class="dedication-fr">Ce site est un waqf qu’Abu Jannah offre à Wassima, avec toute sa tendresse. Chaque verset lu ici, chaque récitation écoutée, chaque mot compris est pour elle&nbsp;: qu’Allah lui en destine toutes les récompenses, aujourd’hui et pour longtemps.</p>
+      <p class="dedication-fr">J’ai fait ce site pour Wassima. C’est un waqf à son nom&nbsp;: chaque fois que quelqu’un y lit, y écoute ou y apprend quelque chose, je demande à Allah que la récompense lui revienne.</p>
+      <p class="dedication-sign">Abu Jannah</p>
     </div>
   </section>
 
