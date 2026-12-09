@@ -123,6 +123,9 @@ input[type='checkbox'] { accent-color: var(--blue); width: 16px; height: 16px; }
 .hero-links svg, .more svg { width: 16px; height: 16px; }
 .more { margin-top: 16px; font-size: 15px; }
 
+.dedication { padding: 64px 0 72px; text-align: center; border-bottom: 1px solid var(--line-2); }
+.dedication-ar { font-family: 'Amiri', var(--font-ar); font-size: clamp(34px, 5vw, 48px); line-height: 2; margin: 0 0 16px; }
+.dedication-fr { font-size: 19px; line-height: 1.6; color: var(--text-2); max-width: 620px; margin: 0 auto; letter-spacing: 0; }
 .band { background: var(--bg-2); padding: 56px 0; }
 .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; }
 .votd-ar { font-family: var(--font-ar); font-size: 28px; line-height: 2.1; margin: 0; }

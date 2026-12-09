@@ -24,6 +24,13 @@ export async function renderHome(el) {
     </div>
   </section>
 
+  <section class="dedication" aria-label="Dédicace">
+    <div class="wrap">
+      <p class="dedication-ar" lang="ar" dir="rtl">وَقْفٌ لِوَسِيمَةَ مِنْ أَبِي جَنَّةَ</p>
+      <p class="dedication-fr">Ce site est un waqf qu’Abu Jannah offre à Wassima, avec toute sa tendresse. Chaque verset lu ici, chaque récitation écoutée, chaque mot compris est pour elle&nbsp;: qu’Allah lui en destine toutes les récompenses, aujourd’hui et pour longtemps.</p>
+    </div>
+  </section>
+
   <section class="band">
     <div class="wrap two-col">
       <div>
