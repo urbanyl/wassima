@@ -42,7 +42,7 @@ async function route() {
   location.replace('#/');
 }
 
-const titleFor = (nav) => ({ lire: 'Lire', recherche: 'Rechercher', racines: 'Racines', direct: 'En direct', api: 'Sources et API' }[nav] || 'Coran') + ' — Coran';
+const titleFor = (nav) => ({ lire: 'Lire', recherche: 'Rechercher', racines: 'Racines', direct: 'En direct', api: 'Sources et API' }[nav] || 'Le Coran') + ' — وسيمة Wassima';
 
 window.addEventListener('hashchange', route);
 

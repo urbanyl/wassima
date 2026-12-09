@@ -1,12 +1,12 @@
-# Coran
+# وسيمة Wassima
 
-Site statique pour écouter, lire et étudier le Coran. Pas de serveur, pas de clé d'API, pas d'étape de compilation : HTML, CSS et JavaScript (modules ES), hébergés sur GitHub Pages.
+Wassima est un site statique pour écouter, lire et étudier le Coran. Pas de serveur, pas de clé d'API, pas d'étape de compilation : HTML, CSS et JavaScript (modules ES), hébergés sur GitHub Pages.
 
 ## Fonctions
 
 - **Lecture** : les 114 sourates en texte uthmani, avec une traduction principale et une seconde langue au choix parmi plus de 490 éditions (plus de 90 langues).
 - **Écoute** : récitation verset par verset (24 récitateurs) avec suivi du verset en cours, répétition, et plus de 170 radios de récitation en direct.
-- **Analyse des mots** : un clic sur un mot arabe affiche sa racine, son lemme, sa nature, sa traduction mot à mot, sa prononciation et le nombre d'occurrences.
+- **Analyse des mots** : un clic sur un mot arabe affiche sa racine, son lemme, sa nature, sa prononciation, le nombre d'occurrences et sa traduction mot à mot dans la langue de la traduction choisie (données de Quran.com, complétées par Google Traduction pour les langues qu'il ne couvre pas, dont le français).
 - **Tafsir** : Ibn Kathir, Muyassar, As-Sa'di, At-Tabari, Al-Qurtubi et d'autres, verset par verset.
 - **Recherche** :
   - *Mot arabe* : mot exact, début de mot ou sous-chaîne, avec ou sans voyelles. Les expressions sont gérées (« يا أيها الذين آمنوا » donne 89 versets).
@@ -26,6 +26,7 @@ Chaque donnée essentielle a au moins une source de secours. La page **API** du 
 | [Quran.com API v4](https://api-docs.quran.com) | Liste des sourates, mot à mot, tafsirs, recherche par le sens, secours du texte |
 | [fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api) (jsDelivr, miroir GitHub) | Plus de 490 traductions |
 | [mp3quran.net](https://mp3quran.net/api) | Radios en direct |
+| Google Traduction | Mot à mot en français et dans les autres langues absentes de Quran.com |
 | [EveryAyah](https://everyayah.com) | Audio de secours |
 | `data/` (ce dépôt) | Racines, lemmes et morphologie, tirés du Quranic Arabic Corpus |
 

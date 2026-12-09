@@ -9,7 +9,7 @@ export async function renderHome(el) {
   el.innerHTML = `
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Coran</p>
+      <p class="eyebrow"><span lang="ar">وسيمة</span> Wassima · Le Coran</p>
       <h1>Écouter. Lire.<br>Comprendre.</h1>
       <p class="lead">Les 6 236 versets en arabe, en français et dans plus de 90 langues. Récitations et radios en direct. Recherche par mot, racine, lemme et sens.</p>
       <form class="search-row hero-search" id="hero-search">
@@ -205,5 +205,6 @@ const SOURCE_ROWS = [
   ['fawazahmed0 (jsDelivr)', '490+ traductions dans 90+ langues, recherche exacte'],
   ['fawazahmed0 (GitHub)', 'Miroir de secours des traductions'],
   ['mp3quran.net', 'Radios de récitation en direct'],
+  ['Google Traduction', 'Mot à mot dans les langues que Quran.com ne couvre pas (dont le français)'],
   ['Données locales', 'Racines, lemmes, morphologie (API statique du site)'],
 ];

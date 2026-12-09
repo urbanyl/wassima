@@ -283,7 +283,8 @@ input[type='checkbox'] { accent-color: var(--blue); width: 16px; height: 16px; }
 #sheet header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 14px 24px; border-bottom: 1px solid var(--line-2); }
 .sheet-title { font-size: 17px; font-weight: 600; }
 .sheet-body { padding: 24px; overflow-y: auto; flex: 1; }
-.word-big { font-family: var(--font-ar); font-size: 64px; text-align: center; margin: 8px 0 0; line-height: 1.6; }
+/* Amiri Quran sets kasra/tanwin far below the baseline: give the word room underneath. */
+.word-big { font-family: var(--font-ar); font-size: 64px; text-align: center; margin: 0 0 20px; padding: 12px 0 8px; line-height: 2.1; white-space: nowrap; word-break: keep-all; overflow-wrap: normal; }
 .word-tl { text-align: center; color: var(--text-2); margin: 0; font-style: italic; }
 .word-tr { text-align: center; font-size: 20px; margin: 4px 0 20px; }
 .sheet-body > .btn { display: flex; margin: 0 auto 24px; }

@@ -9,6 +9,7 @@ export const SOURCES = {
   mp3quran: 'https://www.mp3quran.net/api/v3',
   wbwAudio: 'https://audio.qurancdn.com/',
   everyayah: 'https://everyayah.com/data',
+  gtranslate: 'https://translate.googleapis.com/translate_a/single',
   local: new URL('../../data/', import.meta.url).href,
 };
 
@@ -176,13 +177,47 @@ export function radios() {
 }
 
 /* ---------- Word by word, tafsir, search (Quran.com) ---------- */
-export function verseWords(key) {
-  return chain(`words:${key}`, [
+// Languages for which Quran.com has a human word-by-word translation.
+const WBW_NATIVE = new Set(['en', 'ur', 'id', 'bn', 'tr', 'fa', 'hi']);
+
+export function verseWords(key, lang = 'en') {
+  const l = WBW_NATIVE.has(lang) ? lang : 'en';
+  return chain(`words:${l}:${key}`, [
     ['Quran.com', async () => {
-      const d = await fetchJSON(`${SOURCES.qurancom}/verses/by_key/${key}?words=true&word_fields=text_uthmani,location`);
+      const d = await fetchJSON(`${SOURCES.qurancom}/verses/by_key/${key}?words=true&language=${l}&word_fields=text_uthmani,location`);
       return d.verse.words.filter((w) => w.char_type_name === 'word').map((w) => ({
         pos: w.position, text: w.text_uthmani, tr: w.translation?.text, tl: w.transliteration?.text,
+        lang: w.translation?.language_name === 'english' ? 'en' : l, auto: false,
       }));
+    }],
+  ]);
+}
+
+async function gtranslate(lines, lang) {
+  const src = lines.map((s) => (s || '').replace(/\n/g, ' ')).join('\n');
+  const d = await fetchJSON(`${SOURCES.gtranslate}?client=gtx&sl=en&tl=${encodeURIComponent(lang)}&dt=t&q=${encodeURIComponent(src)}`);
+  const out = d[0].map((seg) => seg[0]).join('').split('\n').map((s) => s.trim());
+  if (out.length !== lines.length) throw new Error('segmentation');
+  return out;
+}
+
+/**
+ * Word-by-word glosses in `lang`. Quran.com's human translation where it exists;
+ * every gloss still in English (whole verse for French, Spanish…, the gaps for
+ * Turkish or Hindi) is machine-translated in one request. English is kept if that fails.
+ */
+export function verseWordsIn(key, lang) {
+  if (!lang || lang === 'en') return verseWords(key, 'en');
+  return chain(`words:${lang}:${key}`, [
+    ['Quran.com + Google Translate', async () => {
+      const words = (await verseWords(key, lang)).map((w) => ({ ...w })); // don't touch the cached copy
+      const missing = words.filter((w) => w.lang === 'en');
+      if (!missing.length) return words;
+      try {
+        const out = await gtranslate(missing.map((w) => w.tr), lang);
+        missing.forEach((w, i) => { w.tr = out[i] || w.tr; w.lang = lang; w.auto = true; });
+      } catch { /* keep English for those words */ }
+      return words;
     }],
   ]);
 }
@@ -250,6 +285,7 @@ export const PROBES = [
   ['fawazahmed0 (jsDelivr)', `${SOURCES.fawaz}/editions/fra-muhammadhameedu/1/1.min.json`],
   ['fawazahmed0 (GitHub)', `${SOURCES.fawazRaw}/editions/fra-muhammadhameedu/1/1.min.json`],
   ['mp3quran.net', `${SOURCES.mp3quran}/radios?language=fr`],
+  ['Google Traduction', `${SOURCES.gtranslate}?client=gtx&sl=en&tl=fr&dt=t&q=mercy`],
   ['Données locales', `${SOURCES.local}morph/1.json`],
 ];
 export async function probe(url) {

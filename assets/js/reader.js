@@ -2,7 +2,7 @@
 import * as api from './api.js';
 import * as player from './player.js';
 import { $, $$, esc, get, set, icon, loading, errorBox, openSheet, toast, sanitize, POS } from './ui.js';
-import { editionSelect, arabicWordsHTML, verseEnd, isRTL, editionLabel } from './common.js';
+import { editionSelect, arabicWordsHTML, verseEnd, isRTL, editionLabel, editionIso } from './common.js';
 import { isMarkToken, spacedRoot, toArabicDigits } from './arabic.js';
 
 const BASMALA = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
@@ -92,7 +92,7 @@ export async function renderReader(el, s, focus) {
     } else if (act === 'tafsir') openTafsir(key);
     else if (act === 'copy') {
       const v = ar.find((x) => x.n === a);
-      const txt = `${v.text}\n\n${tr1[a] || ''}\n— Coran ${c.name} (${key})`;
+      const txt = `${v.text}\n\n${tr1[a] || ''}\n— Coran, ${c.name} (${key}) · Wassima`;
       navigator.clipboard?.writeText(txt).then(() => toast('Verset copié'));
     } else if (act === 'link') {
       const url = `${location.origin}${location.pathname}#/sourate/${s}/${a}`;
@@ -185,14 +185,18 @@ export async function openWord(loc) {
   const [s, a, w] = loc.split(':').map(Number);
   const body = openSheet(`Mot ${loc}`, loading());
   try {
+    const lang = await editionIso(get('tr1'));
     const [m, roots, words] = await Promise.all([
-      api.morph(s), api.roots().catch(() => ({})), api.verseWords(`${s}:${a}`).catch(() => []),
+      api.morph(s), api.roots().catch(() => ({})),
+      (lang === 'ar' ? api.verseWords(`${s}:${a}`, 'en') : api.verseWordsIn(`${s}:${a}`, lang)).catch(() => []),
     ]);
     const [form, root, lemma, pos] = m[a][w - 1];
     const qc = words.find((x) => x.pos === w);
+    // Same Tanzil spelling as the verse: Quran.com's encoding breaks some ligatures in Amiri Quran.
+    const shown = document.querySelector(`.w[data-loc="${loc}"]`)?.textContent.trim() || form;
     const r = root ? roots[root] : null;
     body.innerHTML = `
-      <p class="word-big" lang="ar" dir="rtl">${esc(qc?.text || form)}</p>
+      <p class="word-big" lang="ar" dir="rtl">${esc(shown)}</p>
       ${qc?.tl ? `<p class="word-tl">${esc(qc.tl)}</p>` : ''}
       ${qc?.tr ? `<p class="word-tr">« ${esc(qc.tr)} »</p>` : ''}
       <button class="btn" id="word-audio">${icon('speaker')} Écouter le mot</button>
@@ -206,7 +210,9 @@ export async function openWord(loc) {
       </dl>
       ${r ? `<p class="small">Autres mots de la même racine :</p><div class="chips">${Object.entries(r.l).sort((x, y) => y[1] - x[1])
         .map(([l, n]) => `<a class="chip" lang="ar" href="#/lemme/${encodeURIComponent(l)}">${esc(l)} <span>${n}</span></a>`).join('')}</div>` : ''}
-      <p class="small muted">Analyse morphologique : Quranic Arabic Corpus. Traduction mot à mot (anglais) : Quran.com.</p>`;
+      <p class="small muted">Analyse morphologique : Quranic Arabic Corpus. Traduction mot à mot : ${qc?.auto
+        ? 'Quran.com (anglais), traduite automatiquement par Google Traduction.'
+        : `Quran.com${qc?.lang && qc.lang !== 'en' ? '' : ' (anglais)'}.`}</p>`;
     $('#word-audio', body).onclick = () => player.playOnce(api.wordAudioUrl(s, a, w));
   } catch (e) {
     body.innerHTML = errorBox(e);

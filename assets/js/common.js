@@ -14,6 +14,26 @@ const LANG_FR = {
 };
 export const langName = (l) => LANG_FR[l] || l;
 
+const LANG_ISO = {
+  French: 'fr', English: 'en', Arabic: 'ar', Spanish: 'es', German: 'de', Turkish: 'tr', Urdu: 'ur',
+  Indonesian: 'id', Italian: 'it', Portuguese: 'pt', Russian: 'ru', Persian: 'fa', Dutch: 'nl', Bengali: 'bn',
+  Chinese: 'zh-CN', Japanese: 'ja', Malay: 'ms', Swahili: 'sw', Albanian: 'sq', Bosnian: 'bs', Hindi: 'hi',
+  Korean: 'ko', Polish: 'pl', Swedish: 'sv', Somali: 'so', Hausa: 'ha', Kurdish: 'ku', Uzbek: 'uz', Tamil: 'ta',
+  Thai: 'th', Vietnamese: 'vi', Romanian: 'ro', Czech: 'cs', Norwegian: 'no', Finnish: 'fi', Ukrainian: 'uk',
+  Azerbaijani: 'az', Kazakh: 'kk', Tajik: 'tg', Pashto: 'ps', Sindhi: 'sd', Amharic: 'am', Yoruba: 'yo',
+  Bulgarian: 'bg', Macedonian: 'mk', Hungarian: 'hu', Greek: 'el', Hebrew: 'iw', Tagalog: 'tl', Malayalam: 'ml',
+  Gujarati: 'gu', Marathi: 'mr', Telugu: 'te', Kannada: 'kn', Sinhala: 'si', Nepali: 'ne', Punjabi: 'pa',
+  Uyghur: 'ug', Tatar: 'tt', Chechen: 'ce', Georgian: 'ka', Croatian: 'hr', Serbian: 'sr', Slovak: 'sk',
+};
+/** ISO code of an edition's language, e.g. "fra-muhammadhameedu" -> "fr". */
+export async function editionIso(id) {
+  try {
+    const e = (await api.editions()).find((x) => x.id === id);
+    if (e && LANG_ISO[e.language]) return LANG_ISO[e.language];
+  } catch { /* fall through */ }
+  return { fra: 'fr', eng: 'en', spa: 'es', deu: 'de', tur: 'tr', urd: 'ur', ind: 'id', ita: 'it', por: 'pt', rus: 'ru' }[id.slice(0, 3)] || 'en';
+}
+
 let editionOptions = null;
 export async function editionOptionsHTML() {
   if (editionOptions) return editionOptions;
